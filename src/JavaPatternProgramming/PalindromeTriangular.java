@@ -1,22 +1,34 @@
 package JavaPatternProgramming;
-import java.util.*;
+
+//import java.util.*;
+
 public class PalindromeTriangular {
+    
+    public static void printPattern(int n)
+    {
+        int i, j;
 
-	public static void main(String[] args) {
-		Scanner sc = new Scanner(System.in);
-		System.out.println("Enter the Row size :");
-		int n = sc.nextInt();
-		for(int i=n;i>=1;i--) {
-			for(int j=n;j>n-i+1;j++) {
-				System.out.print("  ");
-			}
-			for(int k=(n-i+1);k>=;k--) {
-				System.out.print(k+" ");
-			}
-			for(int l = )
-			System.out.println();
-			}
+        for (i = 1; i <= n; i++) {
+            
+            for (j = 1; j <= 2 * (n - i); j++) {
+                System.out.print(" ");
+            }
 
-	}
+            for (j = i; j >= 1; j--) {
+                System.out.print(j + " ");
+            }
 
+            for (j = 2; j <= i; j++) {
+                System.out.print(j + " ");
+            }
+
+            System.out.println();
+        }
+    }
+
+    public static void main(String args[])
+    {
+        int n = 9;
+        printPattern(n);
+    }
 }
