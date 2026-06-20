@@ -18,7 +18,7 @@ public class Fibonacci {
 		if(n==1) {
 			return 1;
 		}
-		System.out.print(n+" ");
+		
 		return fib(n-1)+fib(n-2);
 	}
 
