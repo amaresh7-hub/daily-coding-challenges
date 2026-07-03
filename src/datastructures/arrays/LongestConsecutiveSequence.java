@@ -11,17 +11,31 @@ public class LongestConsecutiveSequence {
 		for(int i=0;i<n;i++) {
 			arr[i] = sc.nextInt();
 		}
-		int k=0;
-		Arrays.sort(arr);
-		for(int i=1;i<n;i++) {
-			if(arr[i-1]+1==arr[i]) {
-				System.out.print(arr[i-1]+" ");
-				k = arr[i];
-			}
+		Set<Integer> set = new TreeSet<>();
+		for(int i=0;i<n;i++) {
+			set.add(arr[i]);
 		}
-		System.out.print(k);
+		for(int i:set) {
+			System.out.print(i+" ");
+		}
+		System.out.println();
+		int count =0;
+		int element =-1;
+		int max =0;
+		for(int i: set) {
+			if(i==element) {
+				count++;
+				
+			}
+			
+			else {
+				count =0;
+			}
+			element = i+1;
+			 max = Math.max(count, max);
+		}
+		System.out.print(max+1);
 		sc.close();
-
 	}
 
 }
